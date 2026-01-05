@@ -1,0 +1,44 @@
+package bank.management.system;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.Random;
+
+public class Signup extends JFrame {
+
+    Random ran =new Random();
+
+    long first4=(ran.nextLong()% 9000L) + 1000L;
+    String first = " " + Math.abs(first4);
+    //constructor (jo class ka name hota hai vahi constructor ka name hota hai)
+    Signup(){
+
+        super("APPLICATION FORM ");
+
+        // Import pen icon
+        ImageIcon i1= new ImageIcon(ClassLoader.getSystemResource("icon/bank.png"));
+        Image i2=i1.getImage().getScaledInstance(100,100,Image.SCALE_DEFAULT);
+        ImageIcon i3=new ImageIcon(i2);
+        JLabel image =new JLabel(i3);
+        image.setBounds(25,10,100,100);
+        add(image);
+
+        JLabel label1= new JLabel("APPLICATION NO :"+first);
+        label1.setBounds(160,40,600,40);
+        label1.setFont(new Font("Ralway",Font.BOLD,38));
+        add(label1);
+
+
+
+        getContentPane().setBackground(new Color(222,225,228));
+        setLayout(null);
+        setSize(850,800);
+        setLocation(360,40);
+        setVisible(true);
+    }
+
+
+    public static void main(String[] args) {
+        new Signup();
+    }
+}
